@@ -75,7 +75,7 @@ input,select{width:100%;padding:13px;background:#0d1726;border:1px solid var(--l
 <script>
 const $=id=>document.getElementById(id);
 const today=new Date(), monthNow= today.toISOString().slice(0,7);
-const cats={expense:[["🍽️","Alimentation"],["🚗","Transport"],["🏠","Logement"],["🛍️","Shopping"],["🎮","Loisirs"],["💊","Santé"],["📱","Téléphone & Internet"],["👕","Vêtements"],["🎁","Cadeaux"],["📦","Autres"]],income:[["💼","Salaire"],["⭐","Prime"],["📈","Rendement"],["🎁","Cadeau reçu"],["💰","Autres revenus"]]};
+const cats={expense:[["🍽️","Alimentation"],["🚗","Transport"],["🏠","Logement"],["💧","REDAL"],["🛍️","Shopping"],["🎮","Loisirs"],["💊","Santé"],["📱","Téléphone & Internet"],["👕","Vêtements"],["🎁","Cadeaux"],["📦","Autres"]],income:[["💼","Salaire"],["⭐","Prime"],["📈","Rendement"],["🎁","Cadeau reçu"],["💰","Autres revenus"]]};
 let data=JSON.parse(localStorage.getItem("monBudgetV1")||'{"initialBalance":0,"monthlyBudget":0,"currency":"DH","transactions":[]}');
 data={initialBalance:0,monthlyBudget:0,currency:"DH",transactions:[],accountBalance:null,accountBalanceUpdated:null,...data};
 let txType="expense";
