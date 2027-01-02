@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mon Budget">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <title>Mon Budget</title>
 <style>
 :root{--bg:#0b1220;--panel:#131e30;--panel2:#1a2940;--line:#26364e;--text:#f4f7fb;--muted:#91a1b8;--green:#4bd2a0;--red:#ff7d88;--blue:#8bb7ff;--gold:#f5c66b}
@@ -20,102 +22,314 @@
 .rowitem{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid #ffffff0c}.rowitem:last-child{border:0}.ico{width:40px;height:40px;display:grid;place-items:center;background:#263750;border-radius:13px;font-size:19px}.grow{flex:1;min-width:0}.name{font-weight:650}.detail{font-size:12px;color:var(--muted);margin-top:4px}.amount{font-weight:750;white-space:nowrap}.empty{text-align:center;color:var(--muted);padding:22px 8px}
 .nav{position:fixed;bottom:0;left:0;right:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0c1422ee;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}.navin{display:flex;max-width:760px;width:100%;justify-content:space-around}.nav button{background:none;border:0;color:var(--muted);font-size:11px;padding:6px}.nav button.active{color:var(--green)}.nav span{display:block;font-size:20px;margin-bottom:3px}
 .view{display:none}.view.active{display:block}
-input,select{width:100%;padding:13px;background:#0d1726;border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;outline:none}label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;z-index:10}.modal.show{display:flex}.sheet{background:#111d2e;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));width:100%;max-height:90vh;overflow:auto}.sheet h2{margin:0 0 8px}.close{float:right;background:#263650;color:white;border:0;border-radius:10px;padding:7px 11px}.bar{height:8px;background:#29394f;border-radius:10px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:var(--green);border-radius:10px}.categoryline{display:flex;justify-content:space-between;margin:13px 0 4px;font-size:13px}.pill{font-size:11px;padding:5px 8px;background:#243650;border-radius:20px;color:var(--muted)}
+input,select{width:100%;min-width:0;min-height:48px;-webkit-appearance:none;appearance:none;padding:13px;background:#0d1726;border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-size:16px}label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;z-index:10}.modal.show{display:flex}.sheet{background:#111d2e;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));width:100%;max-height:90vh;overflow:auto}.sheet h2{margin:0 0 8px}.close{float:right;background:#263650;color:white;border:0;border-radius:10px;padding:7px 11px}.bar{height:8px;background:#29394f;border-radius:10px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;background:var(--green);border-radius:10px}.categoryline{display:flex;justify-content:space-between;margin:13px 0 4px;font-size:13px}.pill{font-size:11px;padding:5px 8px;background:#243650;border-radius:20px;color:var(--muted)}
 .lock-screen{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at top,#1b2e49,#080e18 70%);text-align:center}.lock-screen.show{display:flex}.lock-box{width:100%;max-width:360px}.face-mark{width:86px;height:86px;border:1px solid #42617e;border-radius:28px;display:grid;place-items:center;margin:0 auto 22px;color:var(--green);font-size:42px;background:#ffffff08}.lock-box h1{font-size:25px;margin:0 0 8px}.lock-box p{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 24px}
 @media(min-width:600px){body{padding-top:24px}.sheet{max-width:560px;margin:auto;border-radius:24px}.modal{align-items:center}}
+
+:root{color-scheme:dark}html{background:#0b1220}body{min-height:100vh;background-repeat:no-repeat}
+select{padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2391a1b8' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+button{font-family:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.btn:disabled{opacity:.5}.wide{width:100%}.small{padding:9px 12px;font-size:12px;flex:none}.split{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.balance{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.amount,.stat strong{font-variant-numeric:tabular-nums}
+.banner{border-color:#6a5a34;background:linear-gradient(145deg,#33301f,#171f2b)}.banner h2{font-size:18px;margin:0 0 6px}.banner p{margin:0 0 15px;color:#cfd6e0;font-size:13px;line-height:1.5}
+.hero{border-color:#315b58;background:linear-gradient(145deg,#183a3a,#111e2b)}
+.bar>i.over{background:var(--red)}
+button.rowitem,button.session{width:100%;background:none;border:0;border-bottom:1px solid #ffffff0c;color:inherit;text-align:left;font-size:15px}button.rowitem:last-child{border:0}
+button.session{display:block;background:linear-gradient(145deg,#18263b,#111b2b);border:1px solid var(--line);border-radius:22px;padding:17px 19px;margin-bottom:12px}button.session.open{border-color:#315b58}
+.session b{font-size:17px}.pill.on{background:#1d4a43;color:var(--green)}
+.name{overflow:hidden;text-overflow:ellipsis}.check{display:flex;align-items:center;gap:11px;color:var(--text);font-size:14px;margin:16px 0 0}.check input{width:22px;height:22px;min-height:0;flex:none;-webkit-appearance:auto;appearance:auto;accent-color:var(--green)}
+.back{background:none;border:0;color:var(--green);font-size:15px;padding:10px 10px 10px 0}.err{color:var(--red);font-size:13px;min-height:18px;margin:12px 0 0}.sheet{position:relative}.sheet h2{padding-right:50px;font-size:20px}
+.nav button{min-width:64px;min-height:44px}
+@media(prefers-reduced-motion:no-preference){.modal.show .sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top"><div><div class="brand">◈ Mon Budget</div><div class="sub">Ton espace financier personnel</div></div><input class="month" id="monthPick" type="month" style="width:auto"></header>
-<section id="dashboard" class="view active">
- <div class="card" style="border-color:#315b58;background:linear-gradient(145deg,#183a3a,#111e2b)">
-  <div class="balance-label">SOLDE BANCAIRE ACTUEL</div><div class="balance" id="accountBalanceDisplay">À renseigner</div>
-  <div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="detail" id="accountBalanceUpdated">Montant saisi manuellement</span><button class="btn secondary" style="padding:9px 12px;font-size:12px" onclick="goSettings()">Modifier</button></div>
- </div>
- <div class="card">
-  <div class="balance-label">SOLDE CALCULÉ SELON TES OPÉRATIONS</div><div class="balance" id="balance">0 DH</div>
-  <div class="stats">
-   <div class="stat"><span class="muted">Revenus du mois</span><strong class="green" id="incomeTotal">+0 DH</strong></div>
-   <div class="stat"><span class="muted">Dépenses du mois</span><strong class="red" id="expenseTotal">−0 DH</strong></div>
-  </div>
- </div>
- <div class="card"><div class="section-title" style="margin:0">Budget du mois <small id="budgetLabel">Aucun plafond défini</small></div><div class="bar"><i id="budgetBar" style="width:0%"></i></div><div class="detail" id="budgetHint">Définis un budget mensuel dans Paramètres.</div></div>
- <div class="actions"><button class="btn" onclick="openTx('expense')">＋ Dépense</button><button class="btn secondary" onclick="openTx('income')">＋ Revenu</button></div>
- <div class="section-title">Dernières opérations <small id="txCount">0 opération</small></div>
- <div class="card" id="recent"></div>
-</section>
+<header class="top"><div><div class="brand">◈ Mon Budget</div><div class="sub" id="headSub"></div></div></header>
+
+<section id="dashboard" class="view active"></section>
+<section id="sessions" class="view"></section>
+<section id="detail" class="view"></section>
 <section id="analysis" class="view">
- <div class="section-title">Analyse des dépenses <small id="analysisMonth"></small></div>
- <div class="card"><div class="muted">Total dépensé</div><div class="balance" id="analysisTotal">0 DH</div><div id="categories"></div></div>
- <div class="card"><div class="section-title" style="margin-top:0">Résumé financier</div><div class="rowitem"><div class="grow">Revenus</div><strong class="green" id="aIncome">0 DH</strong></div><div class="rowitem"><div class="grow">Dépenses</div><strong class="red" id="aExpense">0 DH</strong></div><div class="rowitem"><div class="grow">Épargne du mois</div><strong id="aSaving">0 DH</strong></div></div>
+ <div class="section-title">Analyse</div>
+ <label for="analysisPick" style="margin-top:0">Session</label><select id="analysisPick"></select>
+ <div id="analysisBody" style="margin-top:14px"></div>
 </section>
-<section id="history" class="view"><div class="section-title">Historique <small id="historyCount"></small></div><div class="card" id="historyList"></div></section>
 <section id="settings" class="view">
- <div class="section-title">Paramètres</div>
+ <div class="section-title">Réglages</div>
  <div class="card">
-  <label>Solde bancaire actuel (DH) — montant affiché sur ton compte</label><input id="accountBalanceInput" type="number" step="0.01" placeholder="Ex. 92 287">
-  <label>Solde initial de ton suivi (DH)</label><input id="initialBalance" type="number" min="0" step="0.01" placeholder="Ex. 50000">
-  <label>Budget mensuel de dépenses (DH)</label><input id="monthlyBudget" type="number" min="0" step="0.01" placeholder="Ex. 3000">
-  <label>Devise</label><select id="currency"><option value="DH">MAD — Dirham marocain (DH)</option><option value="EUR">EUR — Euro</option></select>
-  <button class="btn" style="width:100%;margin-top:15px" onclick="saveSettings()">Enregistrer</button>
+  <label for="accountBalanceInput" style="margin-top:0">Solde bancaire actuel — montant affiché sur ton compte</label><input id="accountBalanceInput" inputmode="decimal" placeholder="Ex. 12 500">
+  <label for="initialBalance">Solde initial de ton suivi</label><input id="initialBalance" inputmode="decimal" placeholder="Ex. 5 000">
+  <label for="currency">Devise</label><select id="currency"><option value="DH">MAD — Dirham marocain (DH)</option><option value="EUR">EUR — Euro</option></select>
+  <button class="btn wide" style="margin-top:15px" onclick="saveSettings()">Enregistrer</button>
  </div>
- <div class="card"><div class="section-title" style="margin-top:0">Verrouillage biométrique <span class="pill" id="biometricStatus">Désactivé</span></div><p class="muted">Active une demande d’authentification biométrique à l’ouverture. Sur iPhone, iOS peut utiliser Face ID ou demander le code de l’appareil en solution de secours.</p><div class="actions"><button class="btn" onclick="enableBiometric()">Activer Face ID</button><button class="btn secondary" onclick="disableBiometric()">Désactiver</button></div><p class="detail" id="biometricHelp" style="margin-top:12px">Fonctionne sur une adresse HTTPS compatible WebAuthn.</p></div>
- <div class="card"><div class="section-title" style="margin-top:0">Sauvegarde des données</div><p class="muted">Tes données restent sur cet appareil. Exporte régulièrement une sauvegarde pour éviter de les perdre si tu effaces les données de Safari.</p><div class="actions"><button class="btn secondary" onclick="exportData()">Exporter</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">Importer</button></div><input id="importFile" type="file" accept="application/json" style="display:none" onchange="importData(event)"></div>
- <div class="card"><div class="section-title" style="margin-top:0">Confidentialité</div><p class="muted">Aucun compte, aucune connexion bancaire et aucun serveur : les informations sont enregistrées localement dans le navigateur de cet iPhone.</p><button class="btn redbtn" style="width:100%" onclick="clearAll()">Effacer toutes les données</button></div>
+ <div class="card"><div class="section-title" style="margin-top:0">Verrouillage biométrique <span class="pill" id="biometricStatus">Désactivé</span></div><p class="muted">Demande Face ID (ou le code de l'iPhone) à l'ouverture.</p><div class="actions"><button class="btn" onclick="enableBiometric()">Activer Face ID</button><button class="btn secondary" onclick="disableBiometric()">Désactiver</button></div><p class="detail" id="biometricHelp" style="margin-top:12px"></p></div>
+ <div class="card"><div class="section-title" style="margin-top:0">Sauvegarde des données</div><p class="muted">Tes données restent sur cet iPhone. Exporte une sauvegarde à chaque fin de session.</p><div class="actions"><button class="btn secondary" onclick="exportData()">Exporter</button><button class="btn secondary" onclick="$('importFile').click()">Importer</button></div><input id="importFile" type="file" accept="application/json,.json" style="display:none" onchange="importData(event)"></div>
+ <div class="card"><div class="section-title" style="margin-top:0">Confidentialité</div><p class="muted">Aucun compte, aucune connexion bancaire, aucun serveur.</p><button class="btn redbtn wide" onclick="clearAll()">Effacer toutes les données</button></div>
 </section>
 </div>
+
 <nav class="nav"><div class="navin">
-<button class="active" data-view="dashboard"><span>⌂</span>Accueil</button><button data-view="analysis"><span>◔</span>Analyse</button><button data-view="history"><span>↺</span>Historique</button><button data-view="settings"><span>⚙</span>Réglages</button>
+<button class="active" data-view="dashboard"><span>⌂</span>Accueil</button><button data-view="sessions"><span>▤</span>Sessions</button><button data-view="analysis"><span>◔</span>Analyse</button><button data-view="settings"><span>⚙</span>Réglages</button>
 </div></nav>
-<div class="modal" id="txModal"><div class="sheet"><button class="close" onclick="closeTx()">✕</button><h2 id="modalTitle">Nouvelle opération</h2>
- <div class="formgrid"><div class="full"><label>Description</label><input id="txName" placeholder="Ex. Courses, salaire..."></div><div><label>Montant (DH)</label><input id="txAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div><div><label>Date</label><input id="txDate" type="date"></div><div class="full"><label>Catégorie</label><select id="txCategory"></select></div></div>
- <button class="btn" id="saveTx" style="width:100%;margin-top:18px" onclick="saveTx()">Enregistrer l'opération</button></div></div>
-<div class="lock-screen" id="lockScreen"><div class="lock-box"><div class="face-mark">⌁</div><h1>Mon Budget est verrouillé</h1><p>Authentifie-toi pour accéder à ton espace financier.</p><button class="btn" style="width:100%" onclick="unlockWithBiometric()">Déverrouiller avec Face ID</button><p class="detail" id="lockMessage" style="margin-top:14px"></p></div></div>
+
+<div class="modal" id="txModal" role="dialog" aria-modal="true" aria-labelledby="txTitle"><div class="sheet"><button class="close" aria-label="Fermer" onclick="closeModals()">✕</button><h2 id="txTitle"></h2>
+ <div class="formgrid">
+  <div><label for="txAmount">Montant</label><input id="txAmount" inputmode="decimal" placeholder="0,00"></div>
+  <div><label for="txDate">Date</label><input id="txDate" type="date"></div>
+  <div class="full"><label for="txCategory">Catégorie</label><select id="txCategory"></select></div>
+  <div class="full"><label for="txName">Description (facultatif)</label><input id="txName" placeholder="Ex. Courses Marjane"></div>
+  <div class="full"><label for="txSession">Session</label><select id="txSession"></select></div>
+ </div><p class="err" id="txErr" role="alert"></p>
+ <button class="btn wide" onclick="saveTx()">Enregistrer</button>
+ <button class="btn redbtn wide" id="txDelete" style="margin-top:10px" onclick="deleteTx()">Supprimer cette opération</button>
+</div></div>
+
+<div class="modal" id="newModal" role="dialog" aria-modal="true" aria-labelledby="newTitle"><div class="sheet"><button class="close" aria-label="Fermer" onclick="closeModals()">✕</button><h2 id="newTitle">Nouvelle session</h2><p class="muted" id="newIntro"></p>
+ <div class="formgrid">
+  <div class="full"><label for="nsMonth">Mois de la session</label><select id="nsMonth"></select></div>
+  <div><label for="nsSalary">Salaire reçu</label><input id="nsSalary" inputmode="decimal" placeholder="0,00"></div>
+  <div><label for="nsDate">Reçu le</label><input id="nsDate" type="date"></div>
+  <div class="full"><label for="nsBudget">Budget de dépenses (facultatif)</label><input id="nsBudget" inputmode="decimal" placeholder="Ex. 3 000"></div>
+ </div>
+ <label class="check" id="nsCarryRow"><input type="checkbox" id="nsCarry"><span id="nsCarryText"></span></label>
+ <p class="err" id="nsErr" role="alert"></p><button class="btn wide" onclick="startSession()">Démarrer la session</button>
+</div></div>
+
+<div class="modal" id="editModal" role="dialog" aria-modal="true" aria-labelledby="edTitle"><div class="sheet"><button class="close" aria-label="Fermer" onclick="closeModals()">✕</button><h2 id="edTitle"></h2>
+ <label for="edBudget">Budget de dépenses</label><input id="edBudget" inputmode="decimal" placeholder="Aucun plafond">
+ <label class="check" id="edCarryRow"><input type="checkbox" id="edCarry"><span id="edCarryText"></span></label>
+ <p class="err" id="edErr" role="alert"></p><button class="btn wide" onclick="saveSession()">Enregistrer</button>
+ <button class="btn redbtn wide" id="edUndo" style="margin-top:10px" onclick="undoSession()"></button>
+</div></div>
+
+<div class="lock-screen" id="lockScreen"><div class="lock-box"><div class="face-mark">⌁</div><h1>Mon Budget est verrouillé</h1><p>Authentifie-toi pour accéder à ton espace financier.</p><button class="btn wide" onclick="unlockWithBiometric()">Déverrouiller avec Face ID</button><p class="detail" id="lockMessage" style="margin-top:14px"></p></div></div>
+
 <script>
 const $=id=>document.getElementById(id);
-const today=new Date(), monthNow= today.toISOString().slice(0,7);
+const KEY="monBudgetV2", OLD_KEY="monBudgetV1";
 const cats={expense:[["🍽️","Alimentation"],["🚗","Transport"],["🏠","Logement"],["💧","REDAL"],["🛍️","Shopping"],["🎮","Loisirs"],["💊","Santé"],["📱","Téléphone & Internet"],["👕","Vêtements"],["🎁","Cadeaux"],["📦","Autres"]],income:[["💼","Salaire"],["⭐","Prime"],["📈","Rendement"],["🎁","Cadeau reçu"],["💰","Autres revenus"]]};
-let data=JSON.parse(localStorage.getItem("monBudgetV1")||'{"initialBalance":0,"monthlyBudget":0,"currency":"DH","transactions":[]}');
-data={initialBalance:0,monthlyBudget:0,currency:"DH",transactions:[],accountBalance:null,accountBalanceUpdated:null,...data};
-let txType="expense";
-function persist(){localStorage.setItem("monBudgetV1",JSON.stringify(data))}
-function money(n){return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(n||0)+" "+data.currency}
-function selectedMonth(){return $("monthPick").value||monthNow}
-function monthTx(){return data.transactions.filter(t=>t.date.slice(0,7)===selectedMonth())}
-function totals(list){return list.reduce((a,t)=>{a[t.type]+=Number(t.amount);return a},{income:0,expense:0})}
-function iconFor(t){return (cats[t.type].find(c=>c[1]===t.category)||["•"])[0]}
-function render(){
- const list=monthTx(), sums=totals(list), all=totals(data.transactions);
- const balance=Number(data.initialBalance)+all.income-all.expense;
- $("balance").textContent=money(balance);$("accountBalanceDisplay").textContent=data.accountBalance===null||data.accountBalance===undefined||data.accountBalance===""?"À renseigner":money(Number(data.accountBalance));$("accountBalanceUpdated").textContent=data.accountBalanceUpdated?"Mis à jour le "+new Date(data.accountBalanceUpdated).toLocaleDateString("fr-FR"):"Montant saisi manuellement";$("incomeTotal").textContent="+"+money(sums.income);$("expenseTotal").textContent="−"+money(sums.expense);
- $("budgetLabel").textContent=data.monthlyBudget?money(data.monthlyBudget):"Aucun plafond défini";
- const pct=data.monthlyBudget?Math.min(100,sums.expense/data.monthlyBudget*100):0;$("budgetBar").style.width=pct+"%";
- $("budgetHint").textContent=data.monthlyBudget?`${money(sums.expense)} dépensés sur ${money(data.monthlyBudget)} (${Math.round(pct)} %).`:"Définis un budget mensuel dans Paramètres.";
- const recent=[...data.transactions].sort((a,b)=>b.date.localeCompare(a.date)||b.created-b.created).slice(0,6);
- $("recent").innerHTML=recent.length?recent.map(txHTML).join(""):'<div class="empty">Aucune opération. Ajoute ta première dépense ou ton premier revenu.</div>';
- $("txCount").textContent=list.length+" opération(s)";
- $("analysisMonth").textContent=selectedMonth();$("analysisTotal").textContent=money(sums.expense);$("aIncome").textContent=money(sums.income);$("aExpense").textContent=money(sums.expense);$("aSaving").textContent=money(sums.income-sums.expense);
- const by={};list.filter(t=>t.type==="expense").forEach(t=>by[t.category]=(by[t.category]||0)+Number(t.amount));
- const entries=Object.entries(by).sort((a,b)=>b[1]-a[1]);
- $("categories").innerHTML=entries.length?entries.map(([name,val])=>`<div class="categoryline"><span>${name}</span><b>${money(val)}</b></div><div class="bar"><i style="width:${sums.expense?val/sums.expense*100:0}%"></i></div>`).join(""):'<div class="empty">Aucune dépense pour ce mois.</div>';
- const sorted=[...data.transactions].sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
- $("historyCount").textContent=sorted.length+" opération(s)";$("historyList").innerHTML=sorted.length?sorted.map(txHTML).join(""):'<div class="empty">Ton historique apparaîtra ici.</div>';
- $("accountBalanceInput").value=data.accountBalance??"";$("initialBalance").value=data.initialBalance||"";$("monthlyBudget").value=data.monthlyBudget||"";$("currency").value=data.currency||"DH";
-}
-function txHTML(t){return `<div class="rowitem"><div class="ico">${iconFor(t)}</div><div class="grow"><div class="name">${escapeHtml(t.name)}</div><div class="detail">${escapeHtml(t.category)} · ${t.date}</div></div><div class="amount ${t.type==="income"?"green":"red"}">${t.type==="income"?"+":"−"}${money(Number(t.amount))}<div style="text-align:right"><button onclick="deleteTx('${t.id}')" style="background:none;border:0;color:#91a1b8;font-size:11px;padding:5px">Supprimer</button></div></div></div>`}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function openTx(type){txType=type;$("modalTitle").textContent=type==="income"?"Ajouter un revenu":"Ajouter une dépense";$("txCategory").innerHTML=cats[type].map(c=>`<option>${c[1]}</option>`).join("");$("txDate").value=today.toISOString().slice(0,10);$("txName").value="";$("txAmount").value="";$("txModal").classList.add("show")}
-function closeTx(){$("txModal").classList.remove("show")}
-function saveTx(){const name=$("txName").value.trim(),amount=Number($("txAmount").value),date=$("txDate").value;if(!name||!amount||amount<=0||!date){alert("Renseigne une description, un montant valide et une date.");return}
- data.transactions.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),type:txType,name,amount,category:$("txCategory").value,date,created:Date.now()});persist();closeTx();render()}
-function deleteTx(id){if(confirm("Supprimer cette opération ?")){data.transactions=data.transactions.filter(t=>t.id!==id);persist();render()}}
-function saveSettings(){const bankValue=$("accountBalanceInput").value.trim();data.accountBalance=bankValue===""?null:Number(bankValue);data.accountBalanceUpdated=bankValue===""?null:new Date().toISOString();data.initialBalance=Number($("initialBalance").value)||0;data.monthlyBudget=Number($("monthlyBudget").value)||0;data.currency=$("currency").value;persist();render();alert("Paramètres enregistrés.")}
-function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mon-budget-sauvegarde.json";a.click();URL.revokeObjectURL(a.href)}
-function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.transactions))throw 0;data={initialBalance:0,monthlyBudget:0,currency:"DH",transactions:[],accountBalance:null,accountBalanceUpdated:null,...d};persist();render();alert("Sauvegarde importée.")}catch{alert("Fichier de sauvegarde invalide.")}};r.readAsText(f);e.target.value=""}
-function clearAll(){if(confirm("Effacer définitivement toutes les opérations et paramètres de cet appareil ?")){localStorage.removeItem("monBudgetV1");data={initialBalance:0,monthlyBudget:0,currency:"DH",transactions:[],accountBalance:null,accountBalanceUpdated:null};persist();render()}}
 
-function goSettings(){document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.querySelector('[data-view="settings"]').classList.add("active");$("settings").classList.add("active")}
+/* ---------- Dates et nombres ---------- */
+const pad=n=>String(n).padStart(2,"0");
+function todayStr(){const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())} // heure locale, pas UTC
+function calMonth(){return todayStr().slice(0,7)}
+function addMonth(m,n){const i=+m.slice(0,4)*12+ +m.slice(5)-1+n;return Math.floor(i/12)+"-"+pad(i%12+1)}
+function monthName(m){const s=new Date(+m.slice(0,4),+m.slice(5)-1,1).toLocaleDateString("fr-FR",{month:"long",year:"numeric"});return s[0].toUpperCase()+s.slice(1)}
+function day(d){return new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})}
+function money(n){const v=Math.round((n||0)*100)/100||0;return new Intl.NumberFormat("fr-FR",{minimumFractionDigits:Number.isInteger(v)?0:2,maximumFractionDigits:2}).format(v)+" "+(data.currency==="EUR"?"€":"DH")}
+function parseNum(s){s=String(s).replace(/[\s\u00a0\u202f]/g,"").replace(",",".");return s===""?null:/^-?(\d+\.?\d*|\.\d+)$/.test(s)?Math.round(Number(s)*100)/100:NaN}
+function numField(n){return n===null||n===undefined||n===0?"":String(n).replace(".",",")}
+function uid(){return crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+/* ---------- Données ----------
+   sessions     : [{id, month:"2027-01", start:"2027-01-02", budget, carry, salaryTxId}]
+   transactions : [{id, sessionId, type, name, amount, category, date, created}]
+   La session la plus récente est la session en cours, les autres sont archivées. */
+function blank(){return{version:2,initialBalance:0,monthlyBudget:0,currency:"DH",accountBalance:null,accountBalanceUpdated:null,sessions:[],transactions:[]}}
+const isMonth=m=>/^\d{4}-(0[1-9]|1[0-2])$/.test(m), isDay=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(new Date(d+"T12:00:00"));
+function normalize(raw){
+ if(!raw||typeof raw!=="object"||!Array.isArray(raw.transactions))throw new Error("format");
+ const d={...blank(),...raw,version:2};
+ d.initialBalance=Number(d.initialBalance)||0;d.monthlyBudget=Number(d.monthlyBudget)||0;d.currency=d.currency==="EUR"?"EUR":"DH";
+ const txs=raw.transactions.map(t=>{
+  if(!t||!cats[t.type]||!(Number(t.amount)>0)||!isDay(t.date))throw new Error("operation");
+  return{...t,id:String(t.id||uid()),amount:Number(t.amount),name:String(t.name||t.category||""),category:String(t.category||"Autres"),created:Number(t.created)||0}});
+ if(Array.isArray(raw.sessions)){
+  d.sessions=raw.sessions.map(s=>{if(!s||!isMonth(s.month)||!isDay(s.start))throw new Error("session");return{...s,id:String(s.id),budget:Number(s.budget)||0,carry:!!s.carry}});
+  const ids=new Set(d.sessions.map(s=>s.id));
+  if(ids.size!==d.sessions.length||new Set(d.sessions.map(s=>s.month)).size!==ids.size||txs.some(t=>!ids.has(t.sessionId)))throw new Error("session");
+  d.transactions=txs;
+ }else{ // Ancienne version : une session par mois
+  const months=[...new Set(txs.map(t=>t.date.slice(0,7)))].sort();
+  // Mois en cours sans salaire : ces dépenses restent dans la session précédente
+  const last=months[months.length-1];
+  const merge=months.length>1&&last===calMonth()&&!txs.some(t=>t.date.startsWith(last)&&t.category==="Salaire");
+  if(merge)months.pop();
+  const by={};
+  d.sessions=months.map(m=>by[m]={id:"m-"+m,month:m,start:m+"-01",budget:d.monthlyBudget,carry:false});
+  d.transactions=txs.map(t=>({...t,sessionId:(by[t.date.slice(0,7)]||by[months[months.length-1]]).id}));
+  for(const s of d.sessions){const sal=d.transactions.find(t=>t.sessionId===s.id&&t.category==="Salaire");if(sal)s.start=sal.date}
+ }
+ d.sessions.sort((a,b)=>a.month.localeCompare(b.month));
+ return d;
+}
+let data=blank(), loadFailed=false;
+try{const s=localStorage.getItem(KEY)||localStorage.getItem(OLD_KEY);if(s)data=normalize(JSON.parse(s))}catch(e){console.error(e);loadFailed=true}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert("Enregistrement impossible : le stockage de l'iPhone est plein ou bloqué.")}}
+
+/* ---------- Calculs ---------- */
+const current=()=>data.sessions[data.sessions.length-1];
+const byId=id=>data.sessions.find(s=>s.id===id);
+const prevOf=s=>data.sessions[data.sessions.indexOf(s)-1];
+const nextOf=s=>data.sessions[data.sessions.indexOf(s)+1];
+function txOf(s){return data.transactions.filter(t=>t.sessionId===s.id).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created)}
+function totals(list){return list.reduce((a,t)=>{a[t.type]+=t.amount;return a},{income:0,expense:0})}
+function summary(s){ // le report suit la session précédente, même si on la corrige après coup
+ let carry=0,r;
+ for(const x of data.sessions){const t=totals(txOf(x));const c=x.carry?carry:0;r={...t,carry:c,left:c+t.income-t.expense};if(x===s)break;carry=r.left}
+ return r;
+}
+
+/* ---------- Affichage ---------- */
+let detailId=null, analysisId=null;
+function txHTML(t){const ic=(cats[t.type].find(c=>c[1]===t.category)||["•"])[0];return `<button class="rowitem" data-tx="${esc(t.id)}"><span class="ico">${ic}</span><span class="grow"><span class="name" style="display:block">${esc(t.name)}</span><span class="detail" style="display:block">${esc(t.category)} · ${day(t.date)}</span></span><span class="amount ${t.type==="income"?"green":"red"}">${t.type==="income"?"+":"−"}${money(t.amount)}</span></button>`}
+function period(s){const n=nextOf(s);return n?`Du ${day(s.start)} au ${day(n.start)}`:`Commencée le ${day(s.start)}`}
+function bar(part,total){const p=total>0?part/total*100:0;return `<div class="bar"><i class="${p>100?"over":""}" style="width:${Math.min(100,Math.max(0,p))}%"></i></div>`}
+function pageHTML(s,limit){
+ const r=summary(s),list=txOf(s),p=prevOf(s),open=s===current(),over=s.budget-r.expense;
+ return `<div class="card hero"><div class="split"><div class="balance-label">${open?"IL TE RESTE":"RESTE EN FIN DE SESSION"}</div><span class="pill ${open?"on":""}">${open?"En cours":"Archivée"}</span></div>
+ <div class="balance ${r.left<0?"red":""}">${money(r.left)}</div>
+ <div class="stats"><div class="stat"><span class="muted">Revenus</span><strong class="green">+${money(r.income)}</strong></div><div class="stat"><span class="muted">Dépenses</span><strong class="red">−${money(r.expense)}</strong></div></div>
+ ${s.carry&&p?`<div class="detail" style="margin-top:12px">Report de ${monthName(p.month)} inclus : ${money(r.carry)}</div>`:""}</div>
+ <div class="card"><div class="split"><div class="grow"><b>Budget de dépenses</b><div class="detail">${s.budget?(over>=0?`${money(over)} encore disponibles sur ${money(s.budget)}`:`Dépassé de ${money(-over)} sur ${money(s.budget)}`):"Aucun plafond défini"}</div></div><button class="btn secondary small" data-edit="${esc(s.id)}">Modifier</button></div>${s.budget?bar(r.expense,s.budget):""}</div>
+ <div class="actions"><button class="btn" data-add="expense" data-s="${esc(s.id)}">＋ Dépense</button><button class="btn secondary" data-add="income" data-s="${esc(s.id)}">＋ Revenu</button></div>
+ <div class="section-title">Opérations <small>${list.length}</small></div>
+ <div class="card">${list.length?list.slice(0,limit).map(txHTML).join(""):'<div class="empty">Aucune opération pour le moment.</div>'}</div>
+ ${list.length>limit?`<button class="btn secondary wide" data-open="${esc(s.id)}">Voir les ${list.length} opérations</button>`:""}`;
+}
+function render(){
+ const c=current();
+ $("headSub").textContent=c?`Session ${monthName(c.month)} · ${period(c).toLowerCase()}`:"Ton espace financier personnel";
+ // Accueil
+ const due=c&&calMonth()>c.month;
+ let h="";
+ if(loadFailed)h+=`<div class="card banner"><h2>Données illisibles</h2><p>Tes anciennes données sont toujours sur cet iPhone, mais l'app n'arrive pas à les lire. Importe une sauvegarde depuis Réglages avant de commencer une session.</p></div>`;
+ if(!c)h+=`<div class="card banner"><h2>Commence ta première session</h2><p>Une session démarre quand tu reçois ton salaire et se termine au salaire suivant.</p><button class="btn wide" data-new>J'ai reçu mon salaire</button></div>`;
+ else{
+  if(due)h+=`<div class="card banner"><h2>${monthName(calMonth())} a commencé</h2><p>Dès que ton salaire arrive, démarre la nouvelle session : ${monthName(c.month)} sera archivée. En attendant, tes dépenses restent dans ${monthName(c.month)}.</p><button class="btn wide" data-new>J'ai reçu mon salaire</button></div>`;
+  h+=pageHTML(c,8);
+ }
+ const all=totals(data.transactions),has=data.accountBalance!==null&&data.accountBalance!==undefined;
+ h+=`<div class="section-title">Mon compte</div><div class="card"><div class="split"><div><div class="balance-label">Solde bancaire (saisi par toi)</div><div style="font-size:20px;font-weight:750;margin-top:6px">${has?money(data.accountBalance):"À renseigner"}</div>${has&&data.accountBalanceUpdated?`<div class="detail">Mis à jour le ${new Date(data.accountBalanceUpdated).toLocaleDateString("fr-FR")}</div>`:""}</div><button class="btn secondary small" data-go="settings">Modifier</button></div>
+ <div class="detail" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">Solde calculé depuis le début : <b style="color:var(--text)">${money(data.initialBalance+all.income-all.expense)}</b></div></div>`;
+ if(c&&!due)h+=`<button class="btn secondary wide" data-new>Salaire reçu : démarrer ${monthName(addMonth(c.month,1))}</button>`;
+ $("dashboard").innerHTML=h;
+ // Sessions
+ $("sessions").innerHTML=`<div class="section-title">Mes sessions <small>${data.sessions.length}</small></div>`+([...data.sessions].reverse().map(s=>{const r=summary(s),o=s===c;return `<button class="session ${o?"open":""}" data-open="${esc(s.id)}"><span class="split"><b>${monthName(s.month)}</b><span class="pill ${o?"on":""}">${o?"En cours":"Archivée"}</span></span><span class="detail" style="display:block">${period(s)}</span><span class="split" style="margin-top:13px;font-size:13px"><span><span class="green">+${money(r.income)}</span> &nbsp; <span class="red">−${money(r.expense)}</span></span><span>Reste <b style="font-size:15px" class="${r.left<0?"red":""}">${money(r.left)}</b></span></span></button>`}).join("")||'<div class="card empty">Tes sessions apparaîtront ici, mois par mois.</div>');
+ // Détail
+ const d=byId(detailId);
+ if(d)$("detail").innerHTML=`<button class="back" data-go="sessions">‹ Mes sessions</button><div class="section-title" style="margin-top:6px;font-size:21px">${monthName(d.month)}</div><div class="detail" style="margin:-4px 2px 14px">${period(d)}</div>`+pageHTML(d,Infinity);
+ else if($("detail").classList.contains("active"))show("sessions");
+ renderAnalysis();
+ $("accountBalanceInput").value=has?String(data.accountBalance).replace(".",","):"";$("initialBalance").value=numField(data.initialBalance);$("currency").value=data.currency;
+}
+function renderAnalysis(){
+ const s=byId(analysisId)||current();
+ $("analysisPick").innerHTML=[...data.sessions].reverse().map(x=>`<option value="${esc(x.id)}">${monthName(x.month)}</option>`).join("")||"<option>Aucune session</option>";
+ if(!s){$("analysisBody").innerHTML='<div class="card empty">Démarre une session pour voir ton analyse.</div>';return}
+ $("analysisPick").value=s.id;
+ const r=summary(s),p=prevOf(s),group=x=>{const g={};if(x)txOf(x).filter(t=>t.type==="expense").forEach(t=>g[t.category]=(g[t.category]||0)+t.amount);return g};
+ const g=group(s),diff=p?r.expense-summary(p).expense:0;
+ const cmp=!p?"":Math.abs(diff)<.005?`Autant qu'en ${monthName(p.month).toLowerCase()}`:`${money(Math.abs(diff))} de ${diff>0?"plus":"moins"} qu'en ${monthName(p.month).toLowerCase()}`;
+ $("analysisBody").innerHTML=`<div class="card"><div class="muted">Total dépensé</div><div class="balance" style="margin-bottom:4px">${money(r.expense)}</div><div class="detail">${cmp}</div>${Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<div class="categoryline"><span>${esc(n)} <span class="muted">${Math.round(v/r.expense*100)} %</span></span><b>${money(v)}</b></div>${bar(v,r.expense)}`).join("")||'<div class="empty">Aucune dépense dans cette session.</div>'}</div>
+ <div class="card"><div class="rowitem"><div class="grow">Revenus</div><strong class="green">${money(r.income)}</strong></div><div class="rowitem"><div class="grow">Dépenses</div><strong class="red">${money(r.expense)}</strong></div><div class="rowitem"><div class="grow">Épargne de la session</div><strong class="${r.income-r.expense<0?"red":""}">${money(r.income-r.expense)}</strong></div></div>`;
+}
+function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===v));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===(v==="detail"?"sessions":v)));scrollTo(0,0)}
+document.addEventListener("click",e=>{
+ if(e.target.classList.contains("modal"))return closeModals();
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.view)show(d.view);else if(d.go)show(d.go);else if("new" in d)openNew();
+ else if(d.add)openTx(d.add,d.s);else if(d.tx)editTx(d.tx);else if(d.edit)openEdit(d.edit);
+ else if(d.open){detailId=d.open;render();show("detail")}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModals()});
+$("analysisPick").addEventListener("change",e=>{analysisId=e.target.value;renderAnalysis()});
+function closeModals(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("show"))}
+
+/* ---------- Opérations ---------- */
+let txType="expense", txId=null;
+function openTx(type,sessionId,t){
+ txType=type;txId=t?t.id:null;
+ $("txTitle").textContent=t?"Modifier l'opération":type==="income"?"Ajouter un revenu":"Ajouter une dépense";
+ const names=cats[type].map(c=>c[1]);if(t&&!names.includes(t.category))names.push(t.category);
+ $("txCategory").innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join("");
+ $("txCategory").value=t?t.category:type==="income"?"Prime":names[0];
+ $("txSession").innerHTML=[...data.sessions].reverse().map(s=>`<option value="${esc(s.id)}">${monthName(s.month)}</option>`).join("");$("txSession").value=sessionId;
+ const s=byId(sessionId),n=nextOf(s);
+ $("txDate").value=t?t.date:n?n.start:todayStr();$("txAmount").value=t?numField(t.amount):"";$("txName").value=t&&t.name!==t.category?t.name:"";
+ $("txErr").textContent="";$("txDelete").style.display=t?"":"none";$("txModal").classList.add("show");if(!t)$("txAmount").focus();
+}
+function editTx(id){const t=data.transactions.find(x=>x.id===id);if(t)openTx(t.type,t.sessionId,t)}
+function saveTx(){
+ const amount=parseNum($("txAmount").value),date=$("txDate").value,category=$("txCategory").value;
+ if(!(amount>0)){$("txErr").textContent="Entre un montant supérieur à 0, par exemple 120 ou 45,50.";return}
+ if(!isDay(date)){$("txErr").textContent="Choisis une date.";return}
+ const v={type:txType,name:$("txName").value.trim()||category,amount,category,date,sessionId:$("txSession").value};
+ const t=data.transactions.find(x=>x.id===txId);
+ if(t)Object.assign(t,v);else data.transactions.push({id:uid(),...v,created:Date.now()});
+ persist();closeModals();render();
+}
+function deleteTx(){if(confirm("Supprimer cette opération ?")){data.transactions=data.transactions.filter(t=>t.id!==txId);persist();closeModals();render()}}
+
+/* ---------- Sessions ---------- */
+function openNew(){
+ const c=current(),now=calMonth(),first=c?addMonth(c.month,1):addMonth(now,-1);
+ const def=first>now?first:now,opts=[];for(let m=first;m<=addMonth(def,1);m=addMonth(m,1))opts.push(m);
+ $("nsMonth").innerHTML=opts.map(m=>`<option value="${m}">${monthName(m)}</option>`).join("");$("nsMonth").value=def;
+ $("newIntro").textContent=c?`${monthName(c.month)} sera archivée. Tu pourras toujours la consulter et la corriger.`:"Renseigne ton salaire pour démarrer.";
+ const sal=[...data.transactions].filter(t=>t.category==="Salaire").sort((a,b)=>b.date.localeCompare(a.date))[0];
+ $("nsSalary").value=sal?numField(sal.amount):"";$("nsDate").value=todayStr();$("nsBudget").value=numField(c?c.budget:data.monthlyBudget);
+ $("nsCarryRow").style.display=c?"":"none";$("nsCarry").checked=false;if(c)$("nsCarryText").textContent=`Reporter le reste de ${monthName(c.month)} (${money(summary(c).left)})`;
+ $("nsErr").textContent="";$("newModal").classList.add("show");
+}
+function startSession(){
+ const month=$("nsMonth").value,salary=parseNum($("nsSalary").value),start=$("nsDate").value,budget=parseNum($("nsBudget").value)??0,c=current();
+ if(!(salary>0)){$("nsErr").textContent="Entre le montant de ton salaire, par exemple 8 500.";return}
+ if(!isDay(start)){$("nsErr").textContent="Choisis la date de réception.";return}
+ if(c&&start<c.start){$("nsErr").textContent=`La date doit être après le début de ${monthName(c.month)} (${day(c.start)}).`;return}
+ if(!(budget>=0)){$("nsErr").textContent="Le budget doit être un nombre, ou laisse le champ vide.";return}
+ const id=uid(),salaryTxId=uid();
+ data.sessions.push({id,month,start,budget,carry:!!c&&$("nsCarry").checked,salaryTxId});
+ data.transactions.push({id:salaryTxId,sessionId:id,type:"income",name:"Salaire "+monthName(month).toLowerCase(),amount:salary,category:"Salaire",date:start,created:Date.now()});
+ data.monthlyBudget=budget;loadFailed=false;analysisId=null;persist();closeModals();render();show("dashboard");
+}
+let editId=null;
+function openEdit(id){
+ const s=byId(id),p=prevOf(s);editId=id;$("edTitle").textContent="Session "+monthName(s.month);$("edBudget").value=numField(s.budget);
+ $("edCarryRow").style.display=p?"":"none";$("edCarry").checked=s.carry;if(p)$("edCarryText").textContent=`Reporter le reste de ${monthName(p.month)} (${money(summary(p).left)})`;
+ const u=p&&s===current();$("edUndo").style.display=u?"":"none";if(u)$("edUndo").textContent=`Annuler et revenir à ${monthName(p.month)}`;
+ $("edErr").textContent="";$("editModal").classList.add("show");
+}
+function saveSession(){
+ const s=byId(editId),b=parseNum($("edBudget").value)??0;if(!(b>=0)){$("edErr").textContent="Le budget doit être un nombre, ou laisse le champ vide.";return}
+ s.budget=b;s.carry=!!prevOf(s)&&$("edCarry").checked;if(s===current())data.monthlyBudget=b;persist();closeModals();render();
+}
+function undoSession(){
+ const s=byId(editId),p=prevOf(s);if(!p||s!==current())return;
+ const hasSalary=data.transactions.some(t=>t.id===s.salaryTxId);
+ if(!confirm(`Annuler la session ${monthName(s.month)} ?${hasSalary?" Le salaire saisi au démarrage sera supprimé.":""} Les autres opérations iront dans ${monthName(p.month)}.`))return;
+ data.transactions=data.transactions.filter(t=>t.id!==s.salaryTxId);data.transactions.forEach(t=>{if(t.sessionId===s.id)t.sessionId=p.id});
+ data.sessions.pop();persist();closeModals();render();
+}
+
+/* ---------- Réglages et sauvegarde ---------- */
+function saveSettings(){
+ const bank=parseNum($("accountBalanceInput").value),init=parseNum($("initialBalance").value);
+ if(Number.isNaN(bank)||Number.isNaN(init)){alert("Entre des montants valides, par exemple 12500 ou 12500,50.");return}
+ if(bank!==data.accountBalance){data.accountBalance=bank;data.accountBalanceUpdated=bank===null?null:new Date().toISOString()}
+ data.initialBalance=init??0;data.currency=$("currency").value;persist();render();alert("Réglages enregistrés.");
+}
+async function exportData(){
+ const{biometricCredentialId,...copy}=data; // la clé Face ID n'est valable que sur cet appareil
+ const file=new File([JSON.stringify(copy,null,2)],`mon-budget-${todayStr()}.json`,{type:"application/json"});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+async function importData(e){
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const d=normalize(JSON.parse(await f.text()));delete d.biometricCredentialId;
+  if(confirm(`Remplacer les données actuelles par cette sauvegarde (${d.sessions.length} session(s), ${d.transactions.length} opération(s)) ?`)){
+   if(data.biometricCredentialId)d.biometricCredentialId=data.biometricCredentialId;
+   data=d;loadFailed=false;detailId=analysisId=null;persist();render();alert("Sauvegarde importée.")}
+ }catch(err){console.error(err);alert("Ce fichier n'est pas une sauvegarde Mon Budget valide. Rien n'a été modifié.")}
+ e.target.value="";
+}
+function clearAll(){if(confirm("Effacer définitivement toutes les sessions, opérations et réglages de cet iPhone ?")){localStorage.removeItem(KEY);localStorage.removeItem(OLD_KEY);data=blank();loadFailed=false;detailId=analysisId=null;render();updateBiometricStatus();show("dashboard")}}
+
+/* ---------- Face ID ---------- */
 function bytesToB64url(bytes){let s="";new Uint8Array(bytes).forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"")}
 function b64urlToBytes(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
 function biometricAvailable(){return window.isSecureContext&&!!window.PublicKeyCredential&&!!navigator.credentials}
@@ -137,13 +351,15 @@ async function unlockWithBiometric(){
   $("lockScreen").classList.remove("show");$("lockMessage").textContent="";
  }catch(e){console.error(e);$("lockMessage").textContent="Authentification échouée. Réessaie."}
 }
-function disableBiometric(){if(!data.biometricCredentialId){alert("Le verrouillage biométrique est déjà désactivé.");return}if(confirm("Désactiver le verrouillage biométrique sur cet appareil ?")){delete data.biometricCredentialId;persist();$("lockScreen").classList.remove("show");updateBiometricStatus();alert("Verrouillage désactivé.")}}
-function updateBiometricStatus(){const enabled=!!data.biometricCredentialId;$("biometricStatus").textContent=enabled?"Activé":"Désactivé";$("biometricStatus").style.color=enabled?"var(--green)":"var(--muted)";$("biometricHelp").textContent=enabled?"Une authentification sera demandée à l'ouverture de l'application.":"Fonctionne sur une adresse HTTPS compatible WebAuthn."}
-function applyBiometricLock(){if(data.biometricCredentialId){$("lockScreen").classList.add("show");$("lockMessage").textContent="Appuie sur le bouton pour lancer Face ID."}updateBiometricStatus()}
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&data.biometricCredentialId){$("lockScreen").classList.add("show");$("lockMessage").textContent="Appuie sur le bouton pour lancer Face ID."}});
-window.addEventListener("pagehide",()=>{if(data.biometricCredentialId)$("lockScreen").classList.add("show")});
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.view).classList.add("active")}));
-$("monthPick").value=monthNow;$("monthPick").addEventListener("change",render);render();applyBiometricLock();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+function disableBiometric(){if(data.biometricCredentialId&&confirm("Désactiver le verrouillage Face ID ?")){delete data.biometricCredentialId;persist();updateBiometricStatus()}}
+function updateBiometricStatus(){const on=!!data.biometricCredentialId;$("biometricStatus").textContent=on?"Activé":"Désactivé";$("biometricStatus").classList.toggle("on",on);$("biometricHelp").textContent=on?"Une authentification sera demandée à l'ouverture.":"Fonctionne depuis l'adresse HTTPS de l'app."}
+function lock(){if(data.biometricCredentialId){$("lockScreen").classList.add("show");$("lockMessage").textContent="Appuie sur le bouton pour lancer Face ID."}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)lock();else if(!document.querySelector(".modal.show")&&!$("settings").classList.contains("active"))render()});
+window.addEventListener("pagehide",lock);
+
+render();lock();updateBiometricStatus();
+if(!loadFailed&&data.sessions.length&&!localStorage.getItem(KEY))persist(); // migration : l'ancienne copie V1 reste intacte
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 </script>
 </body></html>

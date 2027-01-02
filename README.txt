@@ -1,12 +1,21 @@
-# Mon Budget — PWA iPhone, version 2
+# Mon Budget — PWA iPhone, version 3
 
-Fonctions : solde bancaire manuel distinct du solde calculé, revenus/dépenses, primes, historique, analyses, export/import et verrouillage biométrique WebAuthn.
+## Principe
+Une session = un salaire. Elle démarre quand tu reçois ton salaire et se termine au salaire suivant.
+Au changement de mois, l'accueil affiche « J'ai reçu mon salaire ». Tant que tu n'appuies pas, tes dépenses restent dans la session en cours. Ensuite, l'ancienne session est archivée dans l'onglet Sessions et une nouvelle page commence.
 
-## Déploiement de la mise à jour
-Remplace les fichiers de ton dépôt GitHub par ceux de cette archive, puis commit/push sur main. GitHub Pages republiera automatiquement. Si l'ancienne version reste en cache, ferme l'app et rouvre-la après quelques instants, ou recharge le site dans Safari.
+## Mise à jour
+1. Dans l'app actuelle : Réglages > Exporter (sauvegarde de sécurité).
+2. Remplace les fichiers du dépôt GitHub par ceux-ci (icônes comprises), puis commit sur main.
+3. GitHub Pages republie. Ferme puis rouvre l'app, deux fois si l'ancienne version s'affiche encore.
 
-## Face ID / sécurité
-L'authentification WebAuthn utilise l'authentificateur de plateforme d'iOS. Selon la configuration de l'iPhone, iOS peut demander Face ID ou le code de l'appareil en secours. Cette version réalise un verrouillage local côté client, sans serveur de vérification : ce n'est pas un chiffrement des données ni une protection contre une personne ayant accès aux outils développeur ou au stockage du navigateur. Les données restent locales ; exporte régulièrement une sauvegarde.
+Garde la même adresse : les données sont liées à elle.
+
+## Installation sur iPhone
+Ouvre l'adresse GitHub Pages dans Safari > Partager > Sur l'écran d'accueil.
 
 ## Données
-La mise à jour conserve les transactions déjà stockées dans monBudgetV1. Le solde bancaire réel est saisi manuellement dans Réglages et n'est pas automatiquement modifié par les transactions.
+Tout reste sur l'iPhone (localStorage, clé monBudgetV2). Au premier lancement, les opérations de la version 2 sont rangées par mois en sessions ; l'ancienne copie (monBudgetV1) n'est pas modifiée.
+
+## Face ID
+Verrouillage local via WebAuthn. Ce n'est pas un chiffrement des données.
